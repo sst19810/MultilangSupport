@@ -36,7 +36,7 @@
 
     <!-- HTML sanitization -->
     <!-- CVE-2021-32842: XSS bypass -->
-    <PackageReference Include="HtmlSanitizer" Version="5.0.372" />
+    <PackageReference Include="HtmlSanitizer" Version="9.0.967" />
 
     <!-- Payments -->
     <PackageReference Include="Stripe.net" Version="39.0.0" />
