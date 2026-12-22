@@ -9,7 +9,36 @@
     <version>1.0.0</version>
     <packaging>jar</packaging>
 
+    <properties>
+        <!-- Jakarta EE versions -->
+        <jakarta.servlet.version>6.1.0</jakarta.servlet.version>
+        <jakarta.mail.version>2.1.5</jakarta.mail.version>
+        <angus.mail.version>2.0.5</angus.mail.version>
+    </properties>
+
     <dependencies>
+        <!-- Jakarta Servlet API (jakarta.servlet.http.*) - provided by the servlet container -->
+        <dependency>
+            <groupId>jakarta.servlet</groupId>
+            <artifactId>jakarta.servlet-api</artifactId>
+            <version>${jakarta.servlet.version}</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- Jakarta Mail API (jakarta.mail.*) -->
+        <dependency>
+            <groupId>jakarta.mail</groupId>
+            <artifactId>jakarta.mail-api</artifactId>
+            <version>${jakarta.mail.version}</version>
+        </dependency>
+        <!-- Jakarta Mail implementation (Eclipse Angus), needed at runtime by Transport.send -->
+        <dependency>
+            <groupId>org.eclipse.angus</groupId>
+            <artifactId>angus-mail</artifactId>
+            <version>${angus.mail.version}</version>
+            <scope>runtime</scope>
+        </dependency>
+
         <!-- Web framework -->
         <dependency>
             <groupId>org.springframework</groupId>
@@ -90,6 +119,14 @@
             <groupId>com.auth0</groupId>
             <artifactId>java-jwt</artifactId>
             <version>3.8.1</version> <!-- CVE-2020-7957: algorithm confusion -->
+        </dependency>
+
+        <!-- Internal library: private artifact, not published to Maven Central.
+             Intentionally unresolvable, to exercise handling of private dependencies. -->
+        <dependency>
+            <groupId>com.shopist.internal</groupId>
+            <artifactId>shopist-payments-core</artifactId>
+            <version>1.4.2</version>
         </dependency>
     </dependencies>
 </project>
