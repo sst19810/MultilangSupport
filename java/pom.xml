@@ -18,6 +18,16 @@
 
     <dependencies>
         <!-- Jakarta Servlet API (jakarta.servlet.http.*) - provided by the servlet container -->
+
+       <!-- Internal library: private artifact, not published to Maven Central.
+             Intentionally unresolvable, to exercise handling of private dependencies. -->
+        <dependency>
+            <groupId>com.shopist.internal</groupId>
+            <artifactId>shopist-payments-core</artifactId>
+            <version>1.4.2</version>
+        </dependency>
+
+             
         <dependency>
             <groupId>jakarta.servlet</groupId>
             <artifactId>jakarta.servlet-api</artifactId>
@@ -121,12 +131,6 @@
             <version>3.8.1</version> <!-- CVE-2020-7957: algorithm confusion -->
         </dependency>
 
-        <!-- Internal library: private artifact, not published to Maven Central.
-             Intentionally unresolvable, to exercise handling of private dependencies. -->
-        <dependency>
-            <groupId>com.shopist.internal</groupId>
-            <artifactId>shopist-payments-core</artifactId>
-            <version>1.4.2</version>
-        </dependency>
+     
     </dependencies>
 </project>
